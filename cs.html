@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alice in Wonderland | A Journey Into the Surreal</title>
+    <style>
+        :root {
+            --primary: #9b59b6; /* Cheshire Purple */
+            --secondary: #e74c3c; /* Queen's Red */
+            --accent: #f1c40f; /* Golden */
+            --bg: #121212;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--bg);
+            background-image: 
+                linear-gradient(45deg, #1a1a1a 25%, transparent 25%), 
+                linear-gradient(-45deg, #1a1a1a 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #1a1a1a 75%),
+                linear-gradient(-45deg, transparent 75%, #1a1a1a 75%);
+            background-size: 100px 100px;
+            color: #ecf0f1;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: var(--primary);
+            padding: 3.5rem;
+            text-align: center;
+            border-bottom: 10px dashed var(--accent);
+        }
+
+        header h1 {
+            font-size: 4rem;
+            text-shadow: 4px 4px 0px var(--secondary);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 2rem;
+        }
+
+        .section {
+            background: rgba(44, 62, 80, 0.95);
+            margin-bottom: 3rem;
+            padding: 40px;
+            border: 2px solid var(--accent);
+            border-radius: 15px;
+            box-shadow: 10px 10px 0px rgba(155, 89, 182, 0.3);
+        }
+
+        h2 {
+            color: var(--accent);
+            font-style: italic;
+            font-size: 2.2rem;
+            border-bottom: 1px solid var(--primary);
+            padding-bottom: 10px;
+        }
+
+        .char-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+        }
+
+        .char-card {
+            background: #2c3e50;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #444;
+            transition: all 0.4s ease;
+        }
+
+        .char-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .char-card h3 {
+            color: var(--secondary);
+            font-variant: small-caps;
+            font-size: 1.6rem;
+        }
+
+        .char-card img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+            border: 2px solid var(--primary);
+        }
+
+        .char-card img.visible {
+            display: block;
+            animation: fadeIn 0.8s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        button {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            padding: 8px 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        .themes-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .theme-item {
+            padding: 15px;
+            background: rgba(0,0,0,0.2);
+            border-left: 5px solid var(--primary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 4rem;
+            font-style: italic;
+            background: #0b0b0b;
+        }
+
+        .drink-me {
+            display: inline-block;
+            padding: 12px 35px;
+            border: 2px solid white;
+            color: white;
+            text-decoration: none;
+            margin-top: 20px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Alice in Wonderland</h1>
+</header>
+
+<div class="container">
+    
+    <section class="section">
+        <h2>A Realm of Curious Impossibilities</h2>
+        <p>Step into a world where logic is a mere suggestion and the peculiar is commonplace. Lewis Carroll’s masterpiece invites us to a landscape where Time is a capricious gentleman and riddles have no answers. It is a profound exploration of the nonsensical, challenging the very foundations of Victorian order.</p>
+        <a href="#" class="drink-me">DRINK ME</a>
+    </section>
+
+    <section class="section">
+        <h2>Dramatis Personae</h2>
+        <div class="char-grid">
+            <div class="char-card">
+                <h3>Alice</h3>
+                <p>A sensible young lady thrust into an utterly senseless environment. She navigates the absurdity with a blend of polite indignation and childlike wonder.</p>
+                <button onclick="toggleImage('alice-img')">Behold the Image</button>
+                <img id="alice-img" src="https://via.placeholder.com/300x400/9b59b6/ffffff?text=Alice" alt="Alice">
+            </div>
+            <div class="char-card">
+                <h3>The Cheshire Cat</h3>
+                <p>A master of enigmas who dwells in the shadows. He possesses the unique ability to vanish into thin air, leaving naught but a lingering, mischievous grin.</p>
+                <button onclick="toggleImage('cheshire-img')">Behold the Image</button>
+                <img id="cheshire-img" src="https://via.placeholder.com/300x400/9b59b6/ffffff?text=Cheshire+Cat" alt="Cheshire Cat">
+            </div>
+            <div class="char-card">
+                <h3>The Mad Hatter</h3>
+                <p>Endlessly trapped in a temporal loop at half-past five. He represents the delightful fracture of sanity in a world governed by tea and riddles.</p>
+                <button onclick="toggleImage('hatter-img')">Behold the Image</button>
+                <img id="hatter-img" src="https://via.placeholder.com/300x400/9b59b6/ffffff?text=Mad+Hatter" alt="Mad Hatter">
+            </div>
+            <div class="char-card">
+                <h3>The Queen of Hearts</h3>
+                <p>The embodiment of unbridled authoritarianism. Her solution to every minor inconvenience is a thunderous command for an immediate execution.</p>
+                <button onclick="toggleImage('queen-img')">Behold the Image</button>
+                <img id="queen-img" src="https://via.placeholder.com/300x400/9b59b6/ffffff?text=Queen+of+Hearts" alt="Queen of Hearts">
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Philosophical Undercurrents</h2>
+        <div class="themes-list">
+            <div class="theme-item">
+                <b>The Fluidity of Identity:</b> As Alice undergoes constant physical transformations, she grapples with the existential crisis of who she truly is.
+            </div>
+            <div class="theme-item">
+                <b>The Subversion of Authority:</b> The trial scenes serve as a sharp satire of the legal system, where rules are arbitrary and the verdict precedes the evidence.
+            </div>
+            <div class="theme-item">
+                <b>Linguistic Paradoxes:</b> The narrative plays with the instability of language, demonstrating how words can be twisted to mean anything—or nothing at all.
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p>"Why, sometimes I've believed as many as six impossible things before breakfast." <br>
+    — The White Queen</p>
+</footer>
+
+<script>
+    function toggleImage(imageId) {
+        const img = document.getElementById(imageId);
+        const btn = img.previousElementSibling;
+        if (img.classList.contains('visible')) {
+            img.classList.remove('visible');
+            btn.textContent = 'Behold the Image';
+        } else {
+            img.classList.add('visible');
+            btn.textContent = 'Hide the Image';
+        }
+    }
+</script>
+
+</body>
+</html>
